@@ -1,4 +1,4 @@
-**This page is a dump for backup purposes, I recommend viewing the guide here instead: https://hub.sp-tarkov.com/doc/entry-edit/89-client-modding-quick-start-guide/**
+**This page is a dump for backup purposes, I recommend viewing the guide here instead: https://hub.sp-tarkov.com/doc/entry/89-client-modding-quick-start-guide/**
 <p><span style="font-size: 14pt;"><br></span></p>
 
 <p><span>In order to write client mods for SPT (or any other Unity game with BepInEx) you will need to know how to program in C#. See the resources section to get started if you are new to programming.</span></p>
