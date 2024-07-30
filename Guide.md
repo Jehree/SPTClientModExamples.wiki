@@ -10,7 +10,7 @@
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Harmony 2 docs:</span></span><a href="https://harmony.pardeike.net/articles/intro.html"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://harmony.pardeike.net/articles/intro.html</span></span></a></li>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Client mod examples repo: </span></span><a href="https://github.com/Jehree/SPT-Client-Mod-Examples"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/Jehree/SPT-Client-Mod-Examples</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
 </ul>
-
+<p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 0, Installing needed programs:</u></span></span></p>
 <ol>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install Visual Studio: </span></span><a href="https://visualstudio.microsoft.com/"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://visualstudio.microsoft.com/</span></span></a>
