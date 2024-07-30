@@ -2,8 +2,7 @@
 <p style="padding-top: 50px"></p>
 
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">In order to write client mods for SPT (or any other Unity game with BepInEx) you will need to know how to program in C#. See the resources section to get started if you are new to programming.</span></span></p>
-<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><br></span></span></p>
-<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u><br></u></span></span></p>
+
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Resources:</u></span></span></p>
 <ul>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">C# Learning resource:</span></span><a href="https://dotnet.microsoft.com/en-us/learn/csharp"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://dotnet.microsoft.com/en-us/learn/csharp</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
