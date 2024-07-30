@@ -30,7 +30,7 @@
 	</ul>
 	</li>
 </ol>
-
+<p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 1, SPT development install setup:</u></span></span></p>
 <ol>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create a fresh SPT install to use for development.</span></span>
@@ -46,6 +46,7 @@
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install Unity Explorer, head to this link: </span></span><a href="https://github.com/sinai-dev/UnityExplorer"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/sinai-dev/UnityExplorer</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and download the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Mono</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> version of </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">BIE 5.X</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">. Install it like any other client mod.</span></span></li>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Navigate to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">[your development SPT install]/BepInEx/config</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and open </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">BepInEx.cfg</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, set </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">LogChannels = all</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Enabled = true</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">. This will cause the BepInEx console to launch when you launch SPT. All logging done in your mod will appear in this console.</span></span></li>
 </ol>
+<p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 2, Export Assembly-CSharp.dll file to view Tarkov’s decompiled source:</u></span></span></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">We do this so we can study the Tarkov source code to see what we may want to change, as well as where to change it. I suggest creating a Visual Studio project to contain the decompiled source. Fortunately, dnSpy has the ability to do this for us!</span></span></p>
 <p><br></p>
@@ -58,7 +59,7 @@
 </ol>
 <p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">You can use </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">CTRL + Shift + F</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to search the entire solution for code. Go ahead and try and search for something like “Jump” or “Door” to see what you can dig up!</span></span></p>
-
+<p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 3, Visual Studio mod project setup:</u></span></span></p>
 <ol>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Open Visual Studio, head to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">File &gt; New &gt; Project</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
@@ -78,7 +79,7 @@
 	</li>
 </ol>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">               <img src="https://lh7-us.googleusercontent.com/docsz/AD_4nXdooCDFK3_oTqKTOB8agimoQ-JlbjmoBnIWYiWPbnckMvi1rNtN-IAOe9tnYIKAA9z8VebJQ51Aph8Aiqie3MhOIdoMOeStgoqvU68Ud3O-n2ZJNgkHDHy_6GyExCgUAVVDRDZBgBDcJCs_KDst71ZY6BTn?key=ZeeQQF-N6Z5fDy75A55JAA" width="429" height="446" alt="AD_4nXdooCDFK3_oTqKTOB8agimoQ-JlbjmoBnIWYiWPbnckMvi1rNtN-IAOe9tnYIKAA9z8VebJQ51Aph8Aiqie3MhOIdoMOeStgoqvU68Ud3O-n2ZJNgkHDHy_6GyExCgUAVVDRDZBgBDcJCs_KDst71ZY6BTn?key=ZeeQQF-N6Z5fDy75A55JAA"></span></span></p>
-
+<p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 3.1, Adding references to .csproj file:</u></span></span></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">We need to add some references so that classes in the EFT source code as well as some helper SPT classes can be referenced in your mod. Drakia has a convenient list of starting references, so we are going to add those. Do note that these are not </span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">all</span></span></em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> the refs that you can use. You can reference any .dll file in </span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">EscapeFromTarkov_Data/Managed</span></span></em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, so feel free to add more if needed!</span></span></p>
 <p><br></p>
