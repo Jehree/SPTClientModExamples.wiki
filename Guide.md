@@ -1,134 +1,127 @@
-This page is a dump for backup purposes, I recommend viewing the guide here instead: https://hub.sp-tarkov.com/doc/entry-edit/89-client-modding-quick-start-guide/
-
-
-In order to write client mods for SPT (or any other Unity game with BepInEx) you will need to know how to program in C#. See the resources section to get started if you are new to programming.
-
-
-
-
-
-Resources:
-
-C# Learning resource:[ https://dotnet.microsoft.com/en-us/learn/csharp](https://dotnet.microsoft.com/en-us/learn/csharp)
-BepInEx docs:[ https://docs.bepinex.dev/](https://docs.bepinex.dev/)
-Harmony 2 docs:[ https://harmony.pardeike.net/articles/intro.html](https://harmony.pardeike.net/articles/intro.html)
-Client mod examples repo: https://github.com/Jehree/SPT-Client-Mod-Examples
-
-
-
-
-
-Step 0, Installing needed programs:
-
-Install Visual Studio: https://visualstudio.microsoft.com/
-Click Download Visual Studio.
-Once the installer is downloaded, run it. Click Available at the top, then click Install under Visual Studio Community 2022.
-Scroll down under the Workloads tab until you see Game development with Unity. Check the box next to that workload, and click Install in the bottom right.
-Install .NET 8.0 SDK: https://dotnet.microsoft.com/en-us/download/dotnet/8.0
-Install dnSpy: https://github.com/dnSpyEx/dnSpy/releases
-Choose the latest stable release (should be at the top of the page linked above)
-Scroll to the bottom of that release to the Assets section, and select either dn-spy-net-win32.zip or dn-spy-net-win64.zip depending on your system.
-Create a folder on your C:Drive called dnSpy, then drag the contents of the zip you downloaded into that folder.
-Optionally, right click dnSpy.exe and create a shortcut, then place it on your desktop.
-
-
-
-
-
-
-Step 1, SPT development install setup:
-
-Create a fresh SPT install to use for development.
-SPT installer page: [SPT-INSTALLER](https://hub.sp-tarkov.com/files/file/672-spt-installer/)
-Create a Development folder to hold your mod projects in the root directory of your new SPT install (Ex: [your development SPT install]/Development).
-Doing this is nice because when it is time to update your mod to a new SPT version, you can just paste the whole Development folder into that install and get to work without needing to update reference paths, etc. (thank Drakia for the idea!)
-Install Unity Explorer, head to this link: https://github.com/sinai-dev/UnityExplorer and download the Mono version of BIE 5.X. Install it like any other client mod.
-Navigate to [your development SPT install]/BepInEx/config and open BepInEx.cfg, set LogChannels = all and Enabled = true. This will cause the BepInEx console to launch when you launch SPT. All logging done in your mod will appear in this console.
-
-
-
-
-
-
-Step 2, Export Assembly-CSharp.dll file to view Tarkov’s decompiled source:
-
-We do this so we can study the Tarkov source code to see what we may want to change, as well as where to change it. I suggest creating a Visual Studio project to contain the decompiled source. Fortunately, dnSpy has the ability to do this for us!
-
-
-
-Create a folder to store your decompiled source. I suggest naming it after the SPT version the source is for, to differentiate it from future assemblies you decompile when SPT updates to a new EFT client version. (Ex: SPT380_assembly)
-Open dnSpy with the shortcut we created earlier.
-Go to File > Open and navigate to this path: [your development SPT install]/EscapeFromTarkov_Data/Managed, select the Assembly-CSharp.dll file and click Open.
-Once the Assembly-CSharp.dll file is open, you should see it in dnSpy. You can look through the code inside dnSpy if you prefer, but I suggest creating a Visual Studio project to hold it. You can do so by going to File > Export to Project… then selecting the folder we created in step 1.
-Open the project! Run Assembly-CSharp.sln in the project folder dnSpy created to do so.
-
-
-You can use CTRL + Shift + F to search the entire solution for code. Go ahead and try and search for something like “Jump” or “Door” to see what you can dig up!
-
-
-
-
-
-
-
-Step 3, Visual Studio mod project setup:
-
-Open Visual Studio, head to File > New > Project.
-Select Class Library (.NET Framework). Make sure it is the one for C# development.
-Set the Project name to the name of your mod (this can be a little annoying to change later, FYI).
-Set the Location to the path to the Development folder you just created.
-Check the Place solution and project in same directory box.
-Set the Framework to .NET Framework 4.7.1, click Create in the bottom right.
-Rename the single .cs file in your project to Plugin.cs, and create a Patches folder.
-Double click Properties on the left in the Solution Explorer area, and click on Build Events.
-Paste the command below into the Post-build event command line: box, and set Run the post build event: to Always.
-Command: copy "$(TargetPath)" "$(ProjectDir)\..\..\BepInEx\plugins\$(TargetFileName)"
-Why do this?: This will automatically copy your mod’s .dll file into BepInEx/plugins when you build it with Build > Build Solution, so you don’t have to manually place it there.
-NOTE: If you build your mod without making any changes to the code, the copy will not happen. If you want to force it to copy, manually delete your mod’s .dll file from BepInEx/plugins, make a small change to your code like adding a comment, then build it.
-               AD_4nXdooCDFK3_oTqKTOB8agimoQ-JlbjmoBnIWYiWPbnckMvi1rNtN-IAOe9tnYIKAA9z8VebJQ51Aph8Aiqie3MhOIdoMOeStgoqvU68Ud3O-n2ZJNgkHDHy_6GyExCgUAVVDRDZBgBDcJCs_KDst71ZY6BTn?key=ZeeQQF-N6Z5fDy75A55JAA
-
-
-
-
-
-
-
-Step 3.1, Adding references to .csproj file:
-
-We need to add some references so that classes in the EFT source code as well as some helper SPT classes can be referenced in your mod. Drakia has a convenient list of starting references, so we are going to add those. Do note that these are not all the refs that you can use. You can reference any .dll file in EscapeFromTarkov_Data/Managed, so feel free to add more if needed!
-
-
-
-Make sure your mod project is closed.
-Navigate to [your development SPT install]/Development/[your mod name], and open the .csproj file with a text editor (Notepad is fine).
-Scroll to the bottom of the file.
-Above the very last </Project> tag, paste the references from the link below. It should end up being the last <ItemGroup> tag, and should not be nested in any other tags except the <Project> tag itself.
-
-Drakia’s refs: https://gist.github.com/DrakiaXYZ/2ad2aff959a70f466d3e1e7506ccdb9f
-       AD_4nXeYE7gTgPLGHeaOR2P9SbyzPGInHPu3tEig1-TlwsDjLDZZS7i4k8dNDmBOUcY1Z51yTNL6zryk7sQIRKTe3UgWs-oHS6G1Ug6OarHdq1vQCiqQrKryX6NFy1nz7C9OXGoYz3X-dKndT4mxegbui4ffeUAP?key=ZeeQQF-N6Z5fDy75A55JAA
-
-
-
-
-
-
-
-Step 4, Start coding!
-
-Head to this repo https://github.com/Jehree/SPT-Client-Mod-Examples and use the examples there to get your hands dirty!
-Once you’re ready to test, go to Build > Build Solution or press F6 to build your mod. It should be automatically copied into BepInEx/plugins, so all you should have to do is build and launch the game to test.
-Have fun!
-
-
-
-
-Credit to the cool peeps:
-
-To those who have helped me learn all this shiz and gave me feedback on this doc, you guys ROCK. Thank you so much!
-
-DrakiaXYZ
-Cj
-Arys
-Kiki
-mpstark
-Tyfon
+**This page is a dump for backup purposes, I recommend viewing the guide here instead: https://hub.sp-tarkov.com/doc/entry-edit/89-client-modding-quick-start-guide/**
+
+
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">In order to write client mods for SPT (or any other Unity game with BepInEx) you will need to know how to program in C#. See the resources section to get started if you are new to programming.</span></span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><br></span></span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u><br></u></span></span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Resources:</u></span></span></p>
+<ul>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">C# Learning resource:</span></span><a href="https://dotnet.microsoft.com/en-us/learn/csharp"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://dotnet.microsoft.com/en-us/learn/csharp</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">BepInEx docs:</span></span><a href="https://docs.bepinex.dev/"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://docs.bepinex.dev/</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Harmony 2 docs:</span></span><a href="https://harmony.pardeike.net/articles/intro.html"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://harmony.pardeike.net/articles/intro.html</span></span></a></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Client mod examples repo: </span></span><a href="https://github.com/Jehree/SPT-Client-Mod-Examples"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/Jehree/SPT-Client-Mod-Examples</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
+</ul>
+<p><span style="font-size: 14pt;"><br></span></p>
+<p><span style="font-size: 14pt;"><br></span></p>
+<p><span style="font-size: 14pt;"> </span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 0, Installing needed programs:</u></span></span></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install Visual Studio: </span></span><a href="https://visualstudio.microsoft.com/"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://visualstudio.microsoft.com/</span></span></a>
+	<ul>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Download Visual Studio</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Once the installer is downloaded, run it. Click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Available</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> at the top, then click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> under </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Visual Studio Community 2022</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Scroll down under the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Workloads</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> tab until you see </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Game development with Unity</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">. Check the box next to that workload, and click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> in the bottom right.</span></span></li>
+	</ul>
+	</li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install .NET 8.0 SDK: </span></span><a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://dotnet.microsoft.com/en-us/download/dotnet/8.0</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install dnSpy: </span></span><a href="https://github.com/dnSpyEx/dnSpy/releases"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/dnSpyEx/dnSpy/releases</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span>
+	<ul>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Choose the latest stable release (should be at the top of the page linked above)</span></span></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Scroll to the bottom of that release to the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Assets</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> section, and select either </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">dn-spy-net-win32.zip</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> or </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">dn-spy-net-win64.zip</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> depending on your system.</span></span></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create a folder on your C:Drive called dnSpy, then drag the contents of the zip you downloaded into that folder.</span></span></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Optionally, right click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">dnSpy.exe</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and create a shortcut, then place it on your desktop.</span></span></li>
+	</ul>
+	</li>
+</ol>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 1, SPT development install setup:</u></span></span></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create a fresh SPT install to use for development.</span></span>
+	<ul>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">SPT installer page: </span></span><a href="https://hub.sp-tarkov.com/files/file/672-spt-installer/">SPT-INSTALLER</a></li>
+	</ul>
+	</li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create a Development folder to hold your mod projects in the root directory of your new SPT install (Ex: [your development SPT install]/Development).</span></span>
+	<ul>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Doing this is nice because when it is time to update your mod to a new SPT version, you can just paste the whole Development folder into that install and get to work without needing to update reference paths, etc. (thank Drakia for the idea!)</span></span></li>
+	</ul>
+	</li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Install Unity Explorer, head to this link: </span></span><a href="https://github.com/sinai-dev/UnityExplorer"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/sinai-dev/UnityExplorer</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and download the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Mono</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> version of </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">BIE 5.X</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">. Install it like any other client mod.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Navigate to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">[your development SPT install]/BepInEx/config</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and open </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">BepInEx.cfg</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, set </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">LogChannels = all</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Enabled = true</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">. This will cause the BepInEx console to launch when you launch SPT. All logging done in your mod will appear in this console.</span></span></li>
+</ol>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 2, Export Assembly-CSharp.dll file to view Tarkov’s decompiled source:</u></span></span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">We do this so we can study the Tarkov source code to see what we may want to change, as well as where to change it. I suggest creating a Visual Studio project to contain the decompiled source. Fortunately, dnSpy has the ability to do this for us!</span></span></p>
+<p><br></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create a folder to store your decompiled source. I suggest naming it after the SPT version the source is for, to differentiate it from future assemblies you decompile when SPT updates to a new EFT client version. (Ex: SPT380_assembly)</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Open dnSpy with the shortcut we created earlier.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Go to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">File &gt; Open</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and navigate to this path: </span></span><strong><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">[your development SPT install]/EscapeFromTarkov_Data/Managed</span></span></em></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">,</span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">select the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Assembly-CSharp.dll </span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">file and click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Open</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Once the Assembly-CSharp.dll file is open, you should see it in dnSpy. You can look through the code inside dnSpy if you prefer, but I suggest creating a Visual Studio project to hold it. You can do so by going to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">File &gt; Export to Project…</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> then selecting the folder we created in step 1.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Open the project! Run </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Assembly-CSharp.sln</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> in the project folder dnSpy created to do so.</span></span></li>
+</ol>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">You can use </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">CTRL + Shift + F</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to search the entire solution for code. Go ahead and try and search for something like “Jump” or “Door” to see what you can dig up!</span></span></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 3, Visual Studio mod project setup:</u></span></span></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Open Visual Studio, head to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">File &gt; New &gt; Project</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Select </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Class Library (.NET Framework)</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">. Make sure it is the one for </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">C# development</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Set the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Project name</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to the name of your mod (this can be a little annoying to change later, FYI).</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Set the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Location</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to the path to the Development folder you just created.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Check the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Place solution and project in same directory</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> box.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Set the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Framework</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.NET Framework 4.7.1</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> in the bottom right.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Rename the single </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.cs</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> file in your project to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Plugin.cs</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, and create a </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Patches</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> folder.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Double click </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Properties</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> on the left in the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Solution Explorer</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> area, and click on </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Build Events</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Paste the command below into the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Post-build event command line: </span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">box, and set </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Run the post build event:</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Always</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.</span></span>
+	<ul>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Command: </span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">copy "$(TargetPath)" "$(ProjectDir)\..\..\BepInEx\plugins\$(TargetFileName)"</span></span></em></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Why do this?: This will automatically copy your mod’s .dll file into BepInEx/plugins when you build it with </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Build &gt; Build Solution</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, so you don’t have to manually place it there.</span></span></li>
+		<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">NOTE: If you build your mod without making any changes to the code, the copy will not happen. If you want to force it to copy, manually delete your mod’s .dll file from </span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">BepInEx/plugins</span></span></em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, make a small change to your code like adding a comment, then build it.</span></span></li>
+	</ul>
+	</li>
+</ol>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">               <img src="https://lh7-us.googleusercontent.com/docsz/AD_4nXdooCDFK3_oTqKTOB8agimoQ-JlbjmoBnIWYiWPbnckMvi1rNtN-IAOe9tnYIKAA9z8VebJQ51Aph8Aiqie3MhOIdoMOeStgoqvU68Ud3O-n2ZJNgkHDHy_6GyExCgUAVVDRDZBgBDcJCs_KDst71ZY6BTn?key=ZeeQQF-N6Z5fDy75A55JAA" width="429" height="446" alt="AD_4nXdooCDFK3_oTqKTOB8agimoQ-JlbjmoBnIWYiWPbnckMvi1rNtN-IAOe9tnYIKAA9z8VebJQ51Aph8Aiqie3MhOIdoMOeStgoqvU68Ud3O-n2ZJNgkHDHy_6GyExCgUAVVDRDZBgBDcJCs_KDst71ZY6BTn?key=ZeeQQF-N6Z5fDy75A55JAA"></span></span></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 3.1, Adding references to .csproj file:</u></span></span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">We need to add some references so that classes in the EFT source code as well as some helper SPT classes can be referenced in your mod. Drakia has a convenient list of starting references, so we are going to add those. Do note that these are not </span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">all</span></span></em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> the refs that you can use. You can reference any .dll file in </span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">EscapeFromTarkov_Data/Managed</span></span></em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, so feel free to add more if needed!</span></span></p>
+<p><br></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Make sure your mod project is closed.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Navigate to </span></span><strong><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">[your development SPT install]/Development/[your mod name]</span></span></em></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, and open the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">.csproj</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> file with a text editor (Notepad is fine).</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Scroll to the bottom of the file.</span></span></li>
+</ol>
+<p><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Above</span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">the very last </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">&lt;/Project&gt;</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> tag, paste the references from the link below. It should end up being the last </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">&lt;ItemGroup&gt;</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> tag, and should not be nested in any other tags except the </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">&lt;Project&gt;</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> tag itself.</span></span></em></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Drakia’s refs: </span></span><a href="https://gist.github.com/DrakiaXYZ/2ad2aff959a70f466d3e1e7506ccdb9f"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://gist.github.com/DrakiaXYZ/2ad2aff959a70f466d3e1e7506ccdb9f</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></li>
+</ol>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">       <img src="https://lh7-us.googleusercontent.com/docsz/AD_4nXeYE7gTgPLGHeaOR2P9SbyzPGInHPu3tEig1-TlwsDjLDZZS7i4k8dNDmBOUcY1Z51yTNL6zryk7sQIRKTe3UgWs-oHS6G1Ug6OarHdq1vQCiqQrKryX6NFy1nz7C9OXGoYz3X-dKndT4mxegbui4ffeUAP?key=ZeeQQF-N6Z5fDy75A55JAA" width="724" height="276" alt="AD_4nXeYE7gTgPLGHeaOR2P9SbyzPGInHPu3tEig1-TlwsDjLDZZS7i4k8dNDmBOUcY1Z51yTNL6zryk7sQIRKTe3UgWs-oHS6G1Ug6OarHdq1vQCiqQrKryX6NFy1nz7C9OXGoYz3X-dKndT4mxegbui4ffeUAP?key=ZeeQQF-N6Z5fDy75A55JAA"></span></span></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 4, Start coding!</u></span></span></p>
+<ol>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Head to this repo </span></span><a href="https://github.com/Jehree/SPT-Client-Mod-Examples"><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/Jehree/SPT-Client-Mod-Examples</span></span></a><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> and use the examples there to get your hands dirty!</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Once you’re ready to test, go to </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Build &gt; Build Solution</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> or press </span></span><strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">F6</span></span></strong><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> to build your mod. It should be automatically copied into</span></span><em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;"> BepInEx/plugins</span></span></em><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">, so all you should have to do is build and launch the game to test.</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Have fun!</span></span></li>
+</ol>
+<p><br></p>
+<p><br></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Credit to the cool peeps:</u></span></span></p>
+<p><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">To those who have helped me learn all this shiz and gave me feedback on this doc, you guys ROCK. Thank you so much!</span></span></p>
+<ul>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">DrakiaXYZ</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Cj</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Arys</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Kiki</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">mpstark</span></span></li>
+	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Tyfon</span></span></li>
+</ul>
