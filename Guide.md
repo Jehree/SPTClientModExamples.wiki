@@ -30,9 +30,7 @@
 	</ul>
 	</li>
 </ol>
-<p><br></p>
-<p><br></p>
-<p><br></p>
+
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 1, SPT development install setup:</u></span></span></p>
 <ol>
 	<li><span style="font-family:Arial, sans-serif;"><span style="font-size: 11pt;">Create a fresh SPT install to use for development.</span></span>
