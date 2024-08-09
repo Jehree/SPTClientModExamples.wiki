@@ -67,7 +67,7 @@
 <p><br></p>
 <p><br></p>
 <p><br></p>
-<p><em>note: </em>If you would prefer to use the <strong>SPTClientModExamples </strong>project as a starting point, skip step 3 and 3.1 and follow the steps in the README in the repo instead to clone and rename it : <a href="https://github.com/Jehree/SPT-Client-Mod-Examples"><span style="font-family: Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/Jehree/SPTClientModExamples</span></span></a><span style="font-family: Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></p>
+<p><em>note: </em>If you would prefer to copy the <strong>SPTClientModExamples </strong>project and rename it instead of making a new one from scratch, skip step 3 and 3.1 and follow the steps in the README in the repo instead: <a href="https://github.com/Jehree/SPT-Client-Mod-Examples"><span style="font-family: Arial, sans-serif;"><span style="font-size: 11pt;">https://github.com/Jehree/SPTClientModExamples</span></span></a><span style="font-family: Arial, sans-serif;"><span style="font-size: 11pt;"> </span></span></p>
 <p><br></p>
 <p><span style="font-family:Arial, sans-serif;"><span style="font-size: 15pt;"><u>Step 3, Visual Studio mod project setup:</u></span></span></p>
 <ol>
